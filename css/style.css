@@ -937,8 +937,6 @@ footer {
 
   .stat-strip { flex-wrap: wrap; row-gap: 20px; }
   .stat { padding-right: 24px; margin-right: 24px; }
-
-  #hero-canvas { display: none; }
 }
 
 @media (max-width: 480px) {
