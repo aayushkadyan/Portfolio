@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aayush Kadyan — Software Engineer | Java | Full Stack (MERN)</title>
+<meta name="description" content="Aayush Kadyan — Computer Science and Engineering undergraduate with hands-on experience building scalable MERN stack & AI-powered applications using Java, React.js, Node.js, Express.js, and MongoDB." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div id="cursor">
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+</div>
+
+<!-- Animated background orbs -->
+<div class="bg-orbs" aria-hidden="true">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <a href="#top" class="logo"><span class="logo-dot"></span>aayush<span class="mono">.dev</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about" data-nav>About</a></li>
+      <li><a href="#skills" data-nav>Skills</a></li>
+      <li><a href="#work" data-nav>Projects</a></li>
+      <li><a href="#education" data-nav>Education</a></li>
+      <li><a href="#achievements" data-nav>Achievements</a></li>
+      <li><a href="#contact" data-nav>Contact</a></li>
+    </ul>
+    <a href="assets/resume.pdf" class="nav-cta" target="_blank" rel="noopener">↓ Resume</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" style="border-top:none;">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-content">
+      <p class="eyebrow"><span id="typed-text"></span><span class="cursor-blink"></span></p>
+      <h1 class="hero-h1">
+        <span class="word">Aayush</span>&nbsp;<span class="word">Kadyan</span><br>
+        <span class="word accent-word">Software Engineer | Java | MERN,</span><br>
+        <span class="word">building&nbsp;scalable&nbsp;systems.</span>
+      </h1>
+      <p class="hero-sub">B.Tech Computer Science &amp; Engineering · Meerut Institute of Engineering and Technology (2023 – 2027)</p>
+      <p class="hero-pitch">Computer Science undergraduate with hands-on experience building scalable MERN stack applications using Java, React.js, Node.js, Express.js, MongoDB, and REST APIs. Strong foundation in Data Structures and Algorithms, OOPs, authentication systems, and AI-powered software.</p>
+      
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary" id="hero-cta">View Projects →</a>
+        <a href="mailto:aayushkadyan001@gmail.com" class="btn btn-ghost">✉ aayushkadyan001@gmail.com</a>
+        <a href="tel:+918077801377" class="btn btn-ghost">📞 +91 8077801377</a>
+        <a href="https://linkedin.com/in/aayush-kadyan" class="btn btn-ghost" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/aayushkadyan" class="btn btn-ghost" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <div class="stat-num" data-count="2">2</div>
+          <div class="stat-label">Production AI + MERN Projects</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">Java + MERN</div>
+          <div class="stat-label">Full-Stack &amp; Scalable Backends</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="2027">2027</div>
+          <div class="stat-label">Graduating Class (MIET)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">DSA &amp; AI</div>
+          <div class="stat-label">Core CS &amp; Applied LLMs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid gsap-reveal">
+        <div class="about-text">
+          <p class="section-eyebrow mono">&lt;Summary /&gt;</p>
+          <h2 class="section-title" style="margin-bottom:24px;">Engineering scalable systems &amp; intelligent software.</h2>
+          <p>Computer Science and Engineering undergraduate with hands-on experience building scalable MERN stack applications using <strong>Java, React.js, Node.js, Express.js, MongoDB and REST APIs</strong>.</p>
+          <p>Built with a strong foundation in <strong>Data Structures and Algorithms</strong>, <strong>Object-Oriented Programming</strong>, and robust <strong>authentication systems (JWT, bcrypt)</strong>. Passionate about building high-performance AI-powered software and seeking Software Development Engineer (SDE) opportunities.</p>
+          <p>Proven track record of engineering production-ready applications like <strong>Apparel Artisan</strong> (AI e-commerce with Groq Llama 3.3 &amp; Redux Toolkit) and <strong>TaskFlow</strong> (real-time collaborative Kanban with WebSockets and Gemini AI).</p>
+        </div>
+        <div class="about-facts glass-card tilt-card">
+          <div class="card-content">
+            <div class="row"><span class="k">Role Target</span><span class="v">Software Engineer · Java · Full Stack</span></div>
+            <div class="row"><span class="k">Degree</span><span class="v">B.Tech CSE (2023 – 2027)</span></div>
+            <div class="row"><span class="k">College</span><span class="v">MIET Meerut</span></div>
+            <div class="row"><span class="k">Email</span><span class="v"><a href="mailto:aayushkadyan001@gmail.com" class="accent-link">aayushkadyan001@gmail.com</a></span></div>
+            <div class="row"><span class="k">Phone</span><span class="v"><a href="tel:+918077801377" class="accent-link">+91 8077801377</a></span></div>
+            <div class="row"><span class="k">Location</span><span class="v">India</span></div>
+            <div class="row"><span class="k">Status</span><span class="v available">Open to SDE Opportunities</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TECHNICAL SKILLS ===== -->
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Technical Skills /&gt;</p>
+        <h2 class="section-title">Technologies &amp; Core Competencies</h2>
+      </div>
+      <div class="skills-grid">
+        
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Languages</h3>
+            <div class="tag-list">
+              <span class="tag">Java</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">C</span>
+              <span class="tag">Python (Basic)</span>
+              <span class="tag">SQL</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Frontend</h3>
+            <div class="tag-list">
+              <span class="tag">React.js</span>
+              <span class="tag">Redux Toolkit</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">Tailwind CSS</span>
+              <span class="tag">Bootstrap</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Backend &amp; APIs</h3>
+            <div class="tag-list">
+              <span class="tag">Node.js</span>
+              <span class="tag">Express.js</span>
+              <span class="tag">REST APIs</span>
+              <span class="tag">Socket.io</span>
+              <span class="tag">JWT Auth</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Databases &amp; AI</h3>
+            <div class="tag-list">
+              <span class="tag">MongoDB</span>
+              <span class="tag">MySQL</span>
+              <span class="tag">Groq API (Llama 3.3)</span>
+              <span class="tag">Google Gemini AI</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Tools &amp; Cloud</h3>
+            <div class="tag-list">
+              <span class="tag">Git</span>
+              <span class="tag">GitHub</span>
+              <span class="tag">VS Code</span>
+              <span class="tag">Vercel</span>
+              <span class="tag">Render</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Core CS &amp; Soft Skills</h3>
+            <div class="tag-list">
+              <span class="tag">DSA</span>
+              <span class="tag">OOPs</span>
+              <span class="tag">DBMS</span>
+              <span class="tag">Operating Systems</span>
+              <span class="tag">Computer Networks</span>
+              <span class="tag">Leadership</span>
+              <span class="tag">Project Management</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Projects /&gt;</p>
+        <h2 class="section-title">Featured Production Applications</h2>
+      </div>
+
+      <!-- Project 1: Apparel Artisan -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Aug 2026 – Present</span>
+            <span>·</span>
+            <span>React.js · Node.js · Express.js · MongoDB · Redux Toolkit · JWT · Groq API · Tailwind CSS</span>
+          </div>
+          <h3>Apparel Artisan – AI-Powered Full-Stack E-Commerce Platform</h3>
+          <p class="desc">A full-stack MERN e-commerce platform for custom-designed apparel featuring an integrated AI shopping assistant, real-time catalog filtering, secure authentication, and administrative controls.</p>
+          <ul>
+            <li>Developed a full-stack MERN e-commerce platform for custom-designed apparel with secure customer authentication, role-based admin access, and responsive user experience.</li>
+            <li>Built comprehensive product browsing features including category filtering, search, detailed views, shopping cart, wishlist, and stock-aware size/color selection.</li>
+            <li>Integrated an <strong>AI-powered Shopping Assistant using the Groq API (Llama 3.3)</strong> to answer customer queries, recommend products, provide sizing guidance, and generate responses using the live product catalog.</li>
+            <li>Implemented secure <strong>JWT authentication, bcrypt password hashing</strong>, protected REST APIs, and persistent cart/order management.</li>
+            <li>Developed scalable backend services using Express.js and MongoDB with Mongoose for product, user, order, and inventory management while adhering strictly to RESTful architecture.</li>
+            <li>Managed application state using <strong>Redux Toolkit and Axios</strong>, delivering seamless frontend-backend communication and an optimized shopping experience.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/aayushkadyan" target="_blank" rel="noopener">GitHub Repo →</a>
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2: TaskFlow -->
+      <div class="project glass-card tilt-card gsap-reveal">
+        <div class="project-glow"></div>
+        <div class="card-content">
+          <div class="project-meta">
+            <span class="status-pill"><span class="pulse-dot"></span>Jun 2026 – Jul 2026</span>
+            <span>·</span>
+            <span>React.js · Node.js · Express.js · MongoDB · Socket.io · JWT · Google Gemini AI · Tailwind CSS</span>
+          </div>
+          <h3>TaskFlow – AI-Powered Real-Time Collaborative Project Management Platform</h3>
+          <p class="desc">A real-time collaborative Kanban board enabling cross-functional teams to manage sprints and tasks with instant multi-client synchronization and intelligent AI task automation.</p>
+          <ul>
+            <li>Built a full-stack collaborative Kanban platform using <strong>React.js, Node.js, Express.js, MongoDB, Socket.io and Tailwind CSS</strong>.</li>
+            <li>Implemented secure <strong>JWT authentication, role-based access control (RBAC)</strong>, and hardened REST APIs.</li>
+            <li>Added <strong>real-time task synchronization and collaboration using WebSockets (Socket.io)</strong>, eliminating manual refreshes.</li>
+            <li>Integrated <strong>Google Gemini AI</strong> to automatically generate structured task descriptions and summarize team comment discussions.</li>
+            <li>Designed scalable MongoDB schemas with Mongoose and deployed the application on <strong>Vercel and Render</strong>.</li>
+          </ul>
+          <div class="project-links">
+            <a href="https://github.com/aayushkadyan" target="_blank" rel="noopener">GitHub Repo →</a>
+            <a href="#" target="_blank" rel="noopener">Live Demo ↗</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Education /&gt;</p>
+        <h2 class="section-title">Academic Background</h2>
+      </div>
+      <div class="edu-cert-grid gsap-reveal">
+        
+        <div class="edu-entry-list">
+          <div class="edu-entry line-in glass-card">
+            <div class="degree">Bachelor of Technology (B.Tech) — Computer Science and Engineering</div>
+            <div class="inst">Meerut Institute of Engineering and Technology (MIET)</div>
+            <div class="dates mono">2023 – 2027</div>
+            <p class="focus">Focusing on Data Structures &amp; Algorithms, Object-Oriented Programming, Full-Stack Software Engineering, Database Management Systems, and Artificial Intelligence.</p>
+          </div>
+
+          <div class="edu-entry line-in glass-card" style="margin-top: 20px;">
+            <div class="degree">CBSE Class XII (Senior Secondary)</div>
+            <div class="inst">Baal Baari Public School</div>
+            <div class="dates mono">2022 – 2023 · Percentage: 79%</div>
+            <p class="focus">Higher Secondary education with science &amp; mathematics background.</p>
+          </div>
+
+          <div class="edu-entry line-in glass-card" style="margin-top: 20px;">
+            <div class="degree">CBSE Class X (Secondary School)</div>
+            <div class="inst">Baal Baari Public School</div>
+            <div class="dates mono">2020 – 2021 · Percentage: 81%</div>
+            <p class="focus">Secondary education with distinction in mathematics and science foundations.</p>
+          </div>
+        </div>
+
+        <div class="cert-list">
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>B.Tech Computer Science</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">MIET Meerut · Class of 2027</p>
+              </div>
+              <span class="cert-tag">DEGREE</span>
+            </div>
+          </div>
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Class 12th — 79%</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">Baal Baari Public School (CBSE)</p>
+              </div>
+              <span class="cert-tag">CBSE XII</span>
+            </div>
+          </div>
+          <div class="cert-item glass-card tilt-card">
+            <div class="card-content cert-inner">
+              <div>
+                <strong>Class 10th — 81%</strong>
+                <p style="color:var(--muted); font-size:12px; margin-top:2px;">Baal Baari Public School (CBSE)</p>
+              </div>
+              <span class="cert-tag">CBSE X</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head gsap-reveal">
+        <p class="section-eyebrow mono">&lt;Achievements /&gt;</p>
+        <h2 class="section-title">Key Milestones</h2>
+      </div>
+      <div class="skills-grid gsap-reveal">
+        
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Production Software</h3>
+            <p style="color:var(--ink); font-size:15px; line-height:1.6; margin-bottom:8px;"><strong>Built and deployed production-ready AI-powered MERN applications.</strong></p>
+            <p style="color:var(--muted); font-size:14px;">Engineered robust e-commerce and real-time project management platforms with secure auth, cloud persistence, and live AI integration.</p>
+          </div>
+        </div>
+
+        <div class="skill-block glass-card tilt-card">
+          <div class="card-content">
+            <h3>Algorithms &amp; Core CS</h3>
+            <p style="color:var(--ink); font-size:15px; line-height:1.6; margin-bottom:8px;"><strong>Strong foundation in Java and Data Structures &amp; Algorithms.</strong></p>
+            <p style="color:var(--muted); font-size:14px;">Consistent problem solving with strong mastery over OOPs, time-space complexities, data structures, and computer science fundamentals.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="wrap contact gsap-reveal">
+      <p class="section-eyebrow mono">&lt;Contact /&gt;</p>
+      <p class="contact-line">Actively seeking <span class="accent">Software Development Engineer (SDE)</span>, <span class="accent">Java Developer</span>, and <span class="accent">Full-Stack (MERN)</span> opportunities.</p>
+      
+      <div class="contact-links">
+        <a href="mailto:aayushkadyan001@gmail.com" class="primary">✉ aayushkadyan001@gmail.com</a>
+        <a href="tel:+918077801377">📞 +91 8077801377</a>
+        <a href="https://linkedin.com/in/aayush-kadyan" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/aayushkadyan" target="_blank" rel="noopener">GitHub</a>
+        <a href="assets/resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Aayush Kadyan</span>
+  <span>Software Engineer | Java | Full Stack (MERN)</span>
+</footer>
+
+<!-- CDN Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.4/dist/ScrollTrigger.min.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
