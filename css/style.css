@@ -79,16 +79,24 @@ a:focus-visible, button:focus-visible {
 
 
 /* ============================================================
-   CUSTOM CURSOR
+   CUSTOM CURSOR (DESKTOP MOUSE ONLY)
    ============================================================ */
-.custom-cursor * { cursor: none !important; }
-
 #cursor {
+  display: none;
   position: fixed;
   top: 0; left: 0;
   pointer-events: none;
   z-index: 9999;
   mix-blend-mode: normal;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active #cursor {
+    display: block;
+  }
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
 }
 
 #cursor-dot {
@@ -333,11 +341,14 @@ nav.wrap {
 }
 
 #hero-canvas {
-  position: absolute;
-  top: 0; left: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .hero-content {

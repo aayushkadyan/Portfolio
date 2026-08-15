@@ -7,52 +7,74 @@
   if (typeof THREE === 'undefined') return;
 
   const canvas = document.getElementById('hero-canvas');
-  const hero   = document.querySelector('.hero');
-  if (!canvas || !hero) return;
+  if (!canvas) return;
 
   function getViewport() {
     return {
       w: window.innerWidth,
       h: window.innerHeight,
-      isMobile: window.innerWidth <= 720
+      isMobile: window.innerWidth <= 768
     };
   }
 
   let vp = getViewport();
 
   /* Renderer */
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance'
+  });
   renderer.setSize(vp.w, vp.h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
 
   /* Scene & camera */
-  const scene  = new THREE.Scene();
+  const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(60, vp.w / vp.h, 0.1, 100);
-  camera.position.z = vp.isMobile ? 7.5 : 6;
+  camera.position.z = vp.isMobile ? 6 : 5;
 
-  /* ---- Particle cloud ---- */
-  const COUNT     = vp.isMobile ? 2200 : 3200;
+  /* Helper to create soft circular glowing particle texture */
+  function createGlowTexture() {
+    const c = document.createElement('canvas');
+    c.width = 64;
+    c.height = 64;
+    const ctx = c.getContext('2d');
+    const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    grad.addColorStop(0.25, 'rgba(140, 180, 255, 0.9)');
+    grad.addColorStop(0.6, 'rgba(91, 124, 250, 0.35)');
+    grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+
+  const particleTexture = createGlowTexture();
+
+  /* ---- Particle Cloud ---- */
+  const COUNT = vp.isMobile ? 1800 : 2800;
   const positions = new Float32Array(COUNT * 3);
-  const colors    = new Float32Array(COUNT * 3);
+  const colors = new Float32Array(COUNT * 3);
 
   const palette = [
-    new THREE.Color('#5B7CFA'),
     new THREE.Color('#5B7CFA'),
     new THREE.Color('#7B96FF'),
     new THREE.Color('#F2B84B'),
     new THREE.Color('#EDEEF0'),
+    new THREE.Color('#3B5BDB')
   ];
 
   for (let i = 0; i < COUNT; i++) {
-    const i3    = i * 3;
-    const r     = 2.8 + Math.random() * 7.5;
-    const theta = Math.random() * Math.PI * 2;
-    const phi   = Math.acos(2 * Math.random() - 1);
+    const i3 = i * 3;
+    const spreadX = vp.isMobile ? 4.5 : 8.5;
+    const spreadY = vp.isMobile ? 6.5 : 6.0;
+    const spreadZ = 6.0;
 
-    positions[i3]     = r * Math.sin(phi) * Math.cos(theta);
-    positions[i3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i3 + 2] = r * Math.cos(phi) - 2;
+    positions[i3]     = (Math.random() - 0.5) * spreadX * 2;
+    positions[i3 + 1] = (Math.random() - 0.5) * spreadY * 2;
+    positions[i3 + 2] = (Math.random() - 0.5) * spreadZ * 2;
 
     const col = palette[Math.floor(Math.random() * palette.length)];
     colors[i3]     = col.r;
@@ -62,107 +84,114 @@
 
   const ptGeo = new THREE.BufferGeometry();
   ptGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  ptGeo.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+  ptGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
   const ptMat = new THREE.PointsMaterial({
-    size: vp.isMobile ? 0.038 : 0.024,
+    size: vp.isMobile ? 0.09 : 0.055,
+    map: particleTexture,
     vertexColors: true,
     transparent: true,
-    opacity: 0.85,
-    sizeAttenuation: true,
+    opacity: 0.95,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    sizeAttenuation: true
   });
 
   const particles = new THREE.Points(ptGeo, ptMat);
   scene.add(particles);
 
   /* ---- Wireframe 3D shapes ---- */
-  const torus = new THREE.Mesh(
-    new THREE.TorusGeometry(vp.isMobile ? 2.0 : 2.8, 0.5, 12, 48),
-    new THREE.MeshBasicMaterial({ color: 0x5B7CFA, wireframe: true, transparent: true, opacity: 0.05 })
-  );
-  torus.position.set(vp.isMobile ? 1.5 : 4.5, -1.2, -6);
+  const torusGeo = new THREE.TorusGeometry(vp.isMobile ? 1.6 : 2.4, 0.45, 12, 36);
+  const torusMat = new THREE.MeshBasicMaterial({
+    color: 0x5B7CFA,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.08
+  });
+  const torus = new THREE.Mesh(torusGeo, torusMat);
+  torus.position.set(vp.isMobile ? 1.0 : 3.8, -0.8, -3.5);
   scene.add(torus);
 
-  const ico = new THREE.Mesh(
-    new THREE.IcosahedronGeometry(vp.isMobile ? 1.2 : 1.6, 1),
-    new THREE.MeshBasicMaterial({ color: 0xF2B84B, wireframe: true, transparent: true, opacity: 0.07 })
-  );
-  ico.position.set(vp.isMobile ? -2.2 : -5, 1.8, -5);
+  const icoGeo = new THREE.IcosahedronGeometry(vp.isMobile ? 1.1 : 1.5, 1);
+  const icoMat = new THREE.MeshBasicMaterial({
+    color: 0xF2B84B,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.09
+  });
+  const ico = new THREE.Mesh(icoGeo, icoMat);
+  ico.position.set(vp.isMobile ? -1.2 : -4.2, 1.4, -3.5);
   scene.add(ico);
 
-  /* ---- Interaction (Mouse, Touch & Gyroscope) ---- */
+  /* ---- Interactive Coordinates ---- */
   const target = { x: 0, y: 0 };
   const smooth = { x: 0, y: 0 };
 
   // Desktop Mouse
   window.addEventListener('mousemove', e => {
-    target.x =  (e.clientX / window.innerWidth  - 0.5) * 2;
+    target.x = (e.clientX / window.innerWidth - 0.5) * 2;
     target.y = -(e.clientY / window.innerHeight - 0.5) * 2;
   }, { passive: true });
 
-  // Mobile Touch Swipe
-  window.addEventListener('touchmove', e => {
+  // Mobile Touch
+  window.addEventListener('touchstart', e => {
     if (e.touches.length > 0) {
-      const touch = e.touches[0];
-      target.x =  (touch.clientX / window.innerWidth  - 0.5) * 2.5;
-      target.y = -(touch.clientY / window.innerHeight - 0.5) * 2.5;
+      const t = e.touches[0];
+      target.x = (t.clientX / window.innerWidth - 0.5) * 2.5;
+      target.y = -(t.clientY / window.innerHeight - 0.5) * 2.5;
     }
   }, { passive: true });
 
-  // Mobile Gyroscope / Device Tilt
+  window.addEventListener('touchmove', e => {
+    if (e.touches.length > 0) {
+      const t = e.touches[0];
+      target.x = (t.clientX / window.innerWidth - 0.5) * 2.5;
+      target.y = -(t.clientY / window.innerHeight - 0.5) * 2.5;
+    }
+  }, { passive: true });
+
+  // Mobile Gyroscope Tilt
   if (window.DeviceOrientationEvent) {
     window.addEventListener('deviceorientation', e => {
       if (e.gamma !== null && e.beta !== null) {
-        // gamma: left/right tilt [-90, 90]
-        // beta: front/back tilt [-180, 180]
-        target.x = (e.gamma / 45);
-        target.y = ((e.beta - 45) / 45);
+        target.x = (e.gamma / 40);
+        target.y = ((e.beta - 45) / 40);
       }
     }, { passive: true });
   }
 
-  /* ---- Resize ---- */
+  /* ---- Window Resize ---- */
   window.addEventListener('resize', () => {
     vp = getViewport();
     renderer.setSize(vp.w, vp.h);
     camera.aspect = vp.w / vp.h;
-    camera.position.z = vp.isMobile ? 7.5 : 6;
+    camera.position.z = vp.isMobile ? 6 : 5;
     camera.updateProjectionMatrix();
+    ptMat.size = vp.isMobile ? 0.09 : 0.055;
   });
 
-  /* ---- Animation loop with organic floating motion ---- */
-  let active = true;
-
+  /* ---- Render Loop with continuous organic 3D flow ---- */
   function animate() {
-    if (!active) return;
     requestAnimationFrame(animate);
 
-    const t = performance.now() * 0.001;
+    const time = performance.now() * 0.001;
 
     smooth.x += (target.x - smooth.x) * 0.05;
     smooth.y += (target.y - smooth.y) * 0.05;
 
-    // Continuous 3D rotation + mouse/touch tilt reaction
-    particles.rotation.y = t * 0.05  + smooth.x * 0.32;
-    particles.rotation.x = Math.sin(t * 0.3) * 0.12 + smooth.y * 0.18;
-    particles.rotation.z = Math.cos(t * 0.2) * 0.05;
+    // Organic rotation + interactive tilt
+    particles.rotation.y = time * 0.04 + smooth.x * 0.35;
+    particles.rotation.x = Math.sin(time * 0.25) * 0.12 + smooth.y * 0.22;
+    particles.rotation.z = Math.cos(time * 0.2) * 0.06;
 
-    torus.rotation.x = t * 0.14 + smooth.y * 0.2;
-    torus.rotation.y = t * 0.10 + smooth.x * 0.2;
+    torus.rotation.x = time * 0.12 + smooth.y * 0.2;
+    torus.rotation.y = time * 0.10 + smooth.x * 0.2;
 
-    ico.rotation.x = t * 0.19;
-    ico.rotation.z = t * 0.15;
+    ico.rotation.x = time * 0.16;
+    ico.rotation.z = time * 0.14;
 
     renderer.render(scene, camera);
   }
-
-  /* Pause when hero leaves viewport (save mobile battery & GPU) */
-  new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      active = e.isIntersecting;
-      if (active) animate();
-    });
-  }).observe(hero);
 
   animate();
 })();
@@ -335,35 +364,38 @@ if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
 
 
 /* ============================================================
-   CUSTOM CURSOR (DESKTOP ONLY)
+   CUSTOM CURSOR (DESKTOP MOUSE ONLY - NEVER SHOWN ON TOUCH)
    ============================================================ */
 (function initCursor() {
   const dot  = document.getElementById('cursor-dot');
   const ring = document.getElementById('cursor-ring');
   if (!dot || !ring) return;
-  if (window.matchMedia('(hover: none) or (max-width: 720px)').matches) {
-    dot.style.display = 'none';
-    ring.style.display = 'none';
-    return;
-  }
 
-  document.body.classList.add('custom-cursor');
+  const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (!hasFinePointer) return; // Touchscreens exit immediately
 
   let mx = -200, my = -200;
   let rx = -200, ry = -200;
+  let activated = false;
 
   window.addEventListener('mousemove', e => {
+    if (!activated) {
+      activated = true;
+      document.body.classList.add('custom-cursor-active');
+    }
     mx = e.clientX;
     my = e.clientY;
-  });
+  }, { passive: true });
 
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   (function loop() {
-    dot.style.transform  = `translate(${mx - 4}px,${my - 4}px)`;
-    rx = lerp(rx, mx, 0.12);
-    ry = lerp(ry, my, 0.12);
-    ring.style.transform = `translate(${rx - 20}px,${ry - 20}px)`;
+    if (activated) {
+      dot.style.transform  = `translate(${mx - 4}px,${my - 4}px)`;
+      rx = lerp(rx, mx, 0.12);
+      ry = lerp(ry, my, 0.12);
+      ring.style.transform = `translate(${rx - 20}px,${ry - 20}px)`;
+    }
     requestAnimationFrame(loop);
   })();
 
